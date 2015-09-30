@@ -321,3 +321,19 @@ https://tw.answers.yahoo.com/question/index?qid=20110309000010KK20550
 http://www.baike.com/wiki/%E3%80%8A%E7%9B%B2%E4%BA%BA%E5%BF%AB%E9%80%9F%E6%9F%A5%E6%9B%B0%E6%B3%95%E7%A7%98%E5%86%B3%E3%80%8B
 
 http://www.jiancool.com/article/64922216741/
+
+
+
+
+<form name="AppropriateForm" id="AppropriateForm" action="http://www.tcbank.com.tw/tw/Loan/Appropriate" method="post" target="_blank">
+        <input name="LoanPurposeId" id="LoanPurposeId" type="hidden" value="30d05243-b8d3-4c6f-bfa9-ecf22cc68ff4" />
+    </form>
+
+
+<script type="text/javascript">
+        //適合我的貸款查詢
+        function DoAppropriateLoanQuery(loanPurposeId) {
+            $("#LoanPurposeId").val(loanPurposeId);
+            $("#AppropriateForm").submit();
+        }
+    </script>
