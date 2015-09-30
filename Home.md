@@ -139,3 +139,138 @@ Mozilla/5.0 (iPhone; CPU iPhone OS 5_0 like Mac OS X) AppleWebKit/534.46 (KHTML,
 Mozilla/5.0 (iPhone; CPU iPhone OS 5_0 like Mac OS X) AppleWebKit/534.46 (KHTML, like Gecko) Version/5.1 Mobile/9A5313e Safari/7534.48.3
 Mozilla/5.0 (iPhone; CPU iPhone OS 5_0 like Mac OS X) AppleWebKit/534.46 (KHTML, like Gecko) Version/5.1 Mobile/9A5313e Safari/7534.48.3
 Mozilla/5.0 (Windows NT 6.1) AppleWebKit/535.1 (KHTML, like Gecko) Chrome/14.0.835.202 Safari/535.1
+
+
+
+GirdView呈現的表頭，我想要調整有多個表頭
+ 
+要在RowCreated事件中進行
+ 
+01
+protected void GridView1_RowCreated(object sender, GridViewRowEventArgs e)
+02
+    {
+03
+        if (e.Row.RowType == DataControlRowType.Header)
+04
+        {
+05
+            //將原有的表頭移除
+06
+            TableCellCollection oldCell = e.Row.Cells;
+07
+            oldCell.Clear();
+08
+ 
+09
+            #region 第一列
+10
+            //多重表頭的第一列
+11
+            GridViewRow gvRow = new GridViewRow(0, 0, DataControlRowType.Header, DataControlRowState.Insert);
+12
+             
+13
+            //第一欄
+14
+            TableCell tc = new TableCell();
+15
+            tc.Text = "大大大標題";
+16
+            tc.BackColor = System.Drawing.Color.AliceBlue; //背景色彩
+17
+            tc.HorizontalAlign = HorizontalAlign.Center;
+18
+            tc.VerticalAlign = VerticalAlign.Middle;
+19
+            tc.Width = 160;
+20
+            tc.RowSpan = 1; //所跨的row數
+21
+            tc.ColumnSpan = 2; //所跨的column數
+22
+            gvRow.Cells.Add(tc); //新增
+23
+ 
+24
+            //第二欄
+25
+            tc = new TableCell();
+26
+            tc.Text = "貨物資料";
+27
+            tc.BackColor = System.Drawing.Color.AliceBlue;
+28
+            tc.Width = 160;
+29
+            tc.RowSpan = 2;
+30
+            tc.ColumnSpan = 2;
+31
+            tc.HorizontalAlign = HorizontalAlign.Center;
+32
+            gvRow.Cells.Add(tc);
+33
+ 
+34
+            //新增至GridView
+35
+            GridView1.Controls[0].Controls.Add(gvRow);
+36
+             
+37
+            #endregion
+38
+ 
+39
+            #region 第二列
+40
+ 
+41
+            //多重表頭的第二列
+42
+            gvRow = new GridViewRow(0, 0, DataControlRowType.Header, DataControlRowState.Insert);
+43
+ 
+44
+            tc = new TableCell();
+45
+            tc.HorizontalAlign = HorizontalAlign.Center;
+46
+            tc.Text = "編號";
+47
+            tc.Width = 80;
+48
+            tc.BackColor = System.Drawing.Color.FromName("red");
+49
+            gvRow.Cells.Add(tc);
+50
+ 
+51
+            tc = new TableCell();
+52
+            tc.HorizontalAlign = HorizontalAlign.Center;
+53
+            tc.Text = "客戶";
+54
+            tc.Width = 80;
+55
+            tc.BackColor = System.Drawing.Color.BlueViolet;
+56
+            gvRow.Cells.Add(tc);
+57
+ 
+58
+            GridView1.Controls[0].Controls.Add(gvRow);
+59
+             
+60
+            #endregion
+61
+        }
+62
+    }
+ 
+ 
+結果呈現
+image
