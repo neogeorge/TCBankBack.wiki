@@ -341,3 +341,6 @@ http://www.jiancool.com/article/64922216741/
 http://blog.miniasp.com/post/2007/11/12/Using-C-calculate-Chinese-Lunar-Calendar.aspx
 http://www.codeproject.com/Articles/2927/Creating-a-Watermarked-Photograph-with-GDI-for-NET
 http://www.httputility.net/xsd-to-csharp-vb-class.aspx
+
+.tiff圖片上傳格式問題解決方法
+http://www.soaspx.com/dotnet/asp.net/tech/tech_20100904_5557.html
