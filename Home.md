@@ -293,3 +293,19 @@ System.Drawing.Image.FromStream(fupDeviceImage.PostedFile.InputStream);
 </script>
 
 
+(1).
+select *
+from openquery(ORACLERPT211,'SELECT * FROM UDF_TASK_LINKAGE_DETAILS WHERE cod_task = ''CIM09'' order by ctr_order_no')
+
+(2). 
+select  *
+from openquery(ORACLERPT211,'select * from udf_cust_log_details  where flg_mnt_status = ''A''
+  and cod_cust_id=1125734')
+
+Gateway :
+GetUDFInfo
+ModifyUDFInfo
+
+Web CoreHelper:
+GetUDFTaskLinkageDetails = (1) //依UDF TaskCod所有相關欄位
+GetUDFInfo = (2) //依UDF TaskCode&客戶編號取得 此客戶在UDF TaskCode已存在的欄位資料值
