@@ -27,3 +27,65 @@
 　　 rstr+="圓整"; 
 　　 return rstr;
 　　 }
+
+
+
+
+http://stackoverflow.com/questions/1134885/how-do-i-detect-via-javascript-in-safari-mobile-if-my-iphone-application-is-in
+http://stackoverflow.com/questions/13044805/how-to-check-if-an-app-is-installed-from-a-web-page-on-an-iphone
+http://stackoverflow.com/questions/11773958/open-android-application-from-a-web-page
+http://android.stackexchange.com/questions/22189/link-to-app-will-not-open-in-google-play
+http://tc.wangchao.net.cn/it/detail_77420.html
+http://ithelp.ithome.com.tw/question/10095184
+http://www.blueshop.com.tw/board/FUM20041006161839LRJ/BRD20130717152030T3F.html
+http://sdlong.logdown.com/posts/176617
+https://developer.appcelerator.com/question/149190/using-iframe-to-display-local-html-files-without-going-full-screen-via-webview-on-android
+
+
+
+<html>
+<head runat="server">
+</head>
+<body>
+<a href="maps://" onclick="clickHandler()">Open an installed app</a>
+<br/><br/>
+<a href="xmapsx://" onclick="clickHandler()">App not installed</a>
+<br/>
+
+<script>
+
+    var hideShowCount = 0;
+    window.addEventListener("pagehide", function () {
+        hideShowCount++;
+        showEventTime('pagehide');
+    });
+
+    window.addEventListener("pageshow", function () {
+        hideShowCount++;
+        showEventTime('pageshow');
+    });
+
+    function clickHandler() {
+        var hideShowCountAtClick = hideShowCount;
+        showEventTime('click');
+        setTimeout(function () {
+            showEventTime('timeout function ' + (hideShowCount - hideShowCountAtClick) + ' hide/show events');
+            if (hideShowCount == hideShowCountAtClick) {
+                // app is not installed, go to App Store
+                window.location = 'http://itunes.apple.com/app';
+            }
+        }, 1000);
+    }
+
+    function currentTime() {
+        return Date.now() / 1000;
+    }
+
+    function showEventTime(event) {
+        var time = currentTime();
+        document.body.appendChild(document.createElement('br'));
+        document.body.appendChild(document.createTextNode(time + ' ' + event));
+    }
+</script>
+</body>
+</html>
