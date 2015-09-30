@@ -271,6 +271,25 @@ protected void GridView1_RowCreated(object sender, GridViewRowEventArgs e)
 62
     }
  
- 
-結果呈現
-image
+
+
+
+System.Drawing.Image imgFile = 
+System.Drawing.Image.FromStream(fupDeviceImage.PostedFile.InputStream);
+  if (imgFile.PhysicalDimension.Width > 500 || imgFile.PhysicalDimension.Height > 500)
+  {
+      cvDeviceImage.IsValid = false;
+      fupDeviceImage.Focus();
+      return;
+  }
+
+
+<img src="pic_small.jpg" onclick="view('pic_big.jpg')" />
+
+<script type="text/javascript">
+   function view(imgsrc) {
+      viewwin = window.open(imgsrc,'viewwin', 'width=600,height=300'); 
+   }
+</script>
+
+
