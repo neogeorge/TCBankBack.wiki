@@ -337,3 +337,7 @@ http://www.jiancool.com/article/64922216741/
             $("#AppropriateForm").submit();
         }
     </script>
+
+http://blog.miniasp.com/post/2007/11/12/Using-C-calculate-Chinese-Lunar-Calendar.aspx
+http://www.codeproject.com/Articles/2927/Creating-a-Watermarked-Photograph-with-GDI-for-NET
+http://www.httputility.net/xsd-to-csharp-vb-class.aspx
