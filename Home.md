@@ -309,3 +309,15 @@ ModifyUDFInfo
 Web CoreHelper:
 GetUDFTaskLinkageDetails = (1) //依UDF TaskCod所有相關欄位
 GetUDFInfo = (2) //依UDF TaskCode&客戶編號取得 此客戶在UDF TaskCode已存在的欄位資料值
+
+
+
+https://tw.answers.yahoo.com/question/index?qid=20100520000016KK05591
+
+https://tw.answers.yahoo.com/question/index?qid=20110520000015KK00850
+
+https://tw.answers.yahoo.com/question/index?qid=20110309000010KK20550
+
+http://www.baike.com/wiki/%E3%80%8A%E7%9B%B2%E4%BA%BA%E5%BF%AB%E9%80%9F%E6%9F%A5%E6%9B%B0%E6%B3%95%E7%A7%98%E5%86%B3%E3%80%8B
+
+http://www.jiancool.com/article/64922216741/
